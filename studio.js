@@ -85,6 +85,25 @@ if (motionHero && !motionPreference.matches) {
     { cursor: '.cursor-two', start: 4, direction: -1, delay: 430, pace: 3.9, pauseEvery: 19 },
     { cursor: '.cursor-three', start: 8, direction: 1, delay: 760, pace: 3.2, pauseEvery: 23 }
   ];
+  async function typeCursorGreeting(cursor) {
+    const label = cursor.querySelector('span');
+    if (!label) return;
+    const original = label.textContent;
+    const greeting = Array.from('Привет!');
+    label.classList.add('is-typing');
+    label.textContent = '';
+    for (let i = 1; i <= greeting.length; i++) {
+      await sleep(85);
+      label.textContent = greeting.slice(0, i).join('');
+    }
+    await sleep(650);
+    for (let i = greeting.length - 1; i >= 0; i--) {
+      await sleep(45);
+      label.textContent = greeting.slice(0, i).join('');
+    }
+    label.textContent = original;
+    label.classList.remove('is-typing');
+  }
   const clearOfContent = (from, to) => {
     for (let i = 0; i <= 24; i++) {
       const t = i / 24;
@@ -105,7 +124,16 @@ if (motionHero && !motionPreference.matches) {
     while (cursor.isConnected && !route.expiring && !motionPreference.matches) {
       let targetIndex = route.start;
       let targetPoint = orbit[targetIndex];
-      if (leg > 0) {
+      const greetingStop = route.cursor === '.cursor-two' && leg > 0 && leg % 8 === 3;
+      if (greetingStop) {
+        const title = motionHero.querySelector('h1');
+        const heroBounds = motionHero.getBoundingClientRect();
+        const titleTop = title?.getBoundingClientRect().top ?? heroBounds.top + heroBounds.height * .35;
+        const navBottom = document.querySelector('.nav')?.getBoundingClientRect().bottom ?? 0;
+        const y = Math.max(navBottom - heroBounds.top + 24, titleTop - heroBounds.top - 48);
+        targetPoint = [.5, Math.min(.29, y / heroBounds.height)];
+        targetIndex = route.index;
+      } else if (leg > 0) {
         let found = false;
         for (let attempt = 0; attempt < 12; attempt++) {
           const direction = Math.random() < .3 ? -route.direction : route.direction;
@@ -174,6 +202,7 @@ if (motionHero && !motionPreference.matches) {
         route.index = targetIndex;
         route.point = targetPoint;
         leg++;
+        if (greetingStop) await typeCursorGreeting(cursor);
         if (leg % route.pauseEvery === 0) await sleep(90 + (leg % 3) * 30);
     }
   }

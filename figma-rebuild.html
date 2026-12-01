@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Harizma AI — версия по Figma</title><meta name="description" content="Нейросети, агенты и обучение в одном пространстве."><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="studio.css"><link rel="stylesheet" href="figma-rebuild.css"><link rel="stylesheet" href="figma-sections.css"></head><body class="figma-rebuild">
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Harizma AI — версия по Figma</title><meta name="description" content="Нейросети, агенты и обучение в одном пространстве."><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="studio.css"><link rel="stylesheet" href="figma-rebuild.css"><link rel="stylesheet" href="figma-sections.css"><link rel="stylesheet" href="figma-update.css"></head><body class="figma-rebuild">
 <header class="nav"><div class="nav-inner"><a class="logo" href="#top"><img class="logo-mark" src="assets/misc.svg" alt=""> <span>HARIZMA AI</span></a><nav aria-label="Основная навигация"><a href="#features">Возможности</a><a href="#models">Нейросети</a><a href="#agents">Агенты</a><a href="#learn">Обучение</a></nav><a class="nav-cta" href="#start">ПОПРОБОВАТЬ</a></div></header>
 <main id="top"><section class="studio-hero" aria-labelledby="studio-title">
   <div class="studio-atmosphere" aria-hidden="true"></div>
@@ -25,7 +25,19 @@
   <article><b class="f-number">2</b><h3>Опишите<br>задачу</h3><p>Расскажите о результате обычными словами — без сложных промптов.</p><img src="assets/figma-0-imgImage.png" alt="Диалог" loading="lazy"></article>
   <article><b class="f-number">3</b><h3>Получите<br>результат</h3><p>Harizma подберёт подход и поможет довести идею до готового ответа.</p><img src="assets/figma-0-imgImage1.png" alt="Готовый результат" loading="lazy"></article>
 </div></div></section>
-<section class="f-models" id="models"><img class="f-orb f-orb-right" src="comp-1-poster.jpg" alt="" loading="lazy"><img class="f-orb f-orb-left" src="key-visual-frame.jpg" alt="" loading="lazy"><div class="f-wrap"><h2>Один сервис<br>Максимум возможностей</h2><p>Выбирайте привычные инструменты или доверьте выбор Harizma.</p><div class="f-model-tabs" role="tablist" aria-label="Формат работы"><button class="active" type="button" data-model="text">Текст</button><button type="button" data-model="images">Изображения</button><button type="button" data-model="video">Видео</button><button type="button" data-model="audio">Аудио</button></div><div class="f-model-cards" id="model-cards"><article><img src="assets/chatgpt.svg" alt=""><h3>ChatGPT</h3><p>Идеи, тексты, анализ и программирование</p></article><article><img src="assets/claude.svg" alt=""><h3>Claude</h3><p>Вдумчивая работа с текстом и документами</p></article></div></div></section>
+<section class="f-models" id="models"><div class="f-wrap">
+  <h2>Один сервис<br>Максимум возможностей</h2>
+  <p class="f-model-intro">Выбирайте привычные инструменты или доверьте выбор Harizma.</p>
+  <div class="f-model-tabs" role="tablist" aria-label="Формат работы">
+    <button class="active" type="button" data-model="text" aria-selected="true">Текст</button>
+    <button type="button" data-model="images" aria-selected="false">Изображения</button>
+    <button type="button" data-model="video" aria-selected="false">Видео</button>
+    <button type="button" data-model="audio" aria-selected="false">Аудио</button>
+  </div>
+  <div class="f-model-cards" id="model-cards"></div>
+  <button class="f-model-more" id="model-more" type="button" aria-expanded="false">Показать все модели <span aria-hidden="true">⌄</span></button>
+  <div class="f-more-models" id="more-models" hidden></div>
+</div></section>
 <section class="f-agents" id="agents"><div class="f-wrap"><div class="f-agents-head"><div><h2>Готовые ИИ-помощники<br>на каждый день</h2><p>Выберите специалиста, расскажите о задаче и получите помощь</p></div><div class="f-agent-controls"><button class="active" type="button" data-agent-filter="all">Для жизни</button><button type="button" data-agent-filter="work">Для работы</button><button type="button" id="agents-prev" aria-label="Назад">‹</button><button type="button" id="agents-next" aria-label="Вперёд">›</button></div></div><div class="f-agent-track" id="agent-track">
   <article><img src="assets/figma-2-imgContainer.png" alt="Репетитор английского" loading="lazy"><small>ИИ-АГЕНТ</small><h3>Репетитор английского</h3><p>Практика языка в живом диалоге</p><a href="#top">Начать диалог ↗</a></article>
   <article><img src="assets/figma-2-imgContainer1.png" alt="Фитнес-тренер" loading="lazy"><small>ИИ-АГЕНТ</small><h3>Фитнес-тренер</h3><p>План тренировок под ваш ритм</p><a href="#top">Начать диалог ↗</a></article>
@@ -33,7 +45,24 @@
   <article><img src="assets/figma-2-imgContainer3.png" alt="Астролог" loading="lazy"><small>ИИ-АГЕНТ</small><h3>Астролог</h3><p>Взгляд на повседневные вопросы</p><a href="#top">Начать диалог ↗</a></article>
   <article><img src="assets/figma-2-imgContainer4.png" alt="Создатель аватаров" loading="lazy"><small>ИИ-АГЕНТ</small><h3>Создатель аватаров</h3><p>Новые образы и идеи</p><a href="#top">Начать диалог ↗</a></article>
 </div></div></section>
-<section class="f-course" id="learn"><img class="f-orb f-course-orb-left" src="comp-1-poster.jpg" alt="" loading="lazy"><img class="f-orb f-course-orb-right" src="key-visual-frame.jpg" alt="" loading="lazy"><div class="f-wrap"><div class="f-course-copy"><h2>Сделайте ИИ своим<br>личным помощником</h2><p>Практический курс для начинающих: научитесь ставить задачи нейросетям и получать лучший результат.</p><ul><li>Урок на несколько минут</li><li>Практика с ИИ</li><li>Ваши задания сохраняются</li><li>Сдавайте тест</li></ul><a href="#top">ПРОЙТИ ОБУЧЕНИЕ</a></div><div class="f-course-art" aria-hidden="true"><div class="f-course-ring"><img src="assets/misc.svg" alt=""></div><span>Основы</span><span>Тест</span><span>Практика</span></div></div></section>
+<section class="f-course" id="learn"><div class="f-wrap">
+  <div class="f-course-intro">
+    <div class="f-course-art" aria-hidden="true"><div class="f-course-ring"><img src="assets/imgVector-11579.svg" alt=""></div><span>Основы</span><span>Тест</span><span>Практика</span></div>
+    <h2>Практический курс<br>для начинающих</h2>
+    <p>Сделайте ИИ своим личным помощником: научитесь ставить задачи нейросетям и получать лучший результат.</p>
+    <div class="f-course-chips"><span>Короткие уроки</span><span>Практика с ИИ</span><span>Сохранение заданий</span><span>Итоговый тест</span></div>
+  </div>
+  <div class="f-course-learn"><h2>Чему вы научитесь на курсе?</h2>
+    <div class="f-course-grid">
+      <article class="course-selection purple"><div><h3>Выбирать наиболее подходящую нейросеть</h3><p>Под любую задачу — от создания текстов, изображений и презентаций до анализа данных</p></div><img src="assets/imgGroup2131328151122-11579.webp" alt="" loading="lazy"></article>
+      <article class="orange"><div><h3>Экономить время</h3><p>На текстах, письмах, отчётах и презентациях, поручая ИИ рутинную работу</p></div><img src="assets/imgGroup2131328151125-11579.webp" alt="" loading="lazy"></article>
+      <article class="pink tall"><div><h3>Использовать ИИ как эффективного помощника</h3><p>Сможете внедрить его в работу и повседневные задачи</p></div><img src="assets/imgImage20-11579.webp" alt="" loading="lazy"></article>
+      <article class="orange"><div><h3>Распознавать ошибки и выдуманные факты</h3><p>В ответах ИИ</p></div><img src="assets/imgGroup2131328151123-11579.webp" alt="" loading="lazy"></article>
+      <article class="purple"><div><h3>Получать нужный результат</h3><p>Правильно формулировать запрос, дорабатывать ответ</p></div><img src="assets/imgGroup2131328151124-11579.webp" alt="" loading="lazy"></article>
+      <article class="orange"><div><h3>Безопасно работать с нейросетями</h3><p>Знать, какие данные и документы нельзя им передавать</p></div><img src="assets/imgGroup2131328151126-11579.webp" alt="" loading="lazy"></article>
+    </div>
+  </div>
+</div></section>
 <section class="f-faq"><div class="f-wrap"><h2>Вопросы и ответы</h2><div class="f-faq-list"><details><summary>Какая у вас комиссия?</summary><p>Условия оплаты и комиссии будут указаны перед оформлением подписки.</p></details><details open><summary>Какими картами можно оплачивать покупки?</summary><p>Картами любых российских банков.</p></details><details><summary>Как быстро осуществляется оплата?</summary><p>Сервис или подписка будут доступны уже в течение 15 минут после оплаты. В редких случаях — до 3 часов.</p></details><details><summary>Что такое ваучер?</summary><p>Ваучер — код для активации доступа к сервису.</p></details><details><summary>Как получить реквизиты карты после оплаты?</summary><p>Реквизиты карты и инструкцию пришлём на вашу электронную почту.</p></details><details><summary>Что делать, если не пришло письмо с ваучером?</summary><p>Проверьте папку «Спам». Если письма нет, обратитесь в поддержку.</p></details><details><summary>Как происходит процесс оплаты?</summary><p>Вы выбираете продукт и подтверждаете оплату на защищённой странице.</p></details><details><summary>Мой аккаунт не заблокируют?</summary><p>Нет, после оплаты с аккаунтом ничего не случится.</p></details></div></div></section>
 <section class="f-final" id="start"><img class="f-orb f-final-orb-left" src="comp-1-poster.jpg" alt="" loading="lazy"><img class="f-orb f-final-orb-right" src="key-visual-frame.jpg" alt="" loading="lazy"><div class="f-wrap"><h2>Единое окно доступа<br>к лучшим нейросетям</h2><p>Ведущие нейросети, готовые ИИ-агенты и обучение — в одном окне</p><div class="f-final-actions"><a href="#top">ПОПРОБОВАТЬ HARIZMA</a><a href="#learn">ПРОЙТИ ОБУЧЕНИЕ</a></div><footer class="f-footer"><span><img src="assets/misc.svg" alt=""> HARIZMA AI</span><a href="#top">Наверх ↑</a></footer></div></section>
 </main><script src="figma-sections.js"></script><script src="script.js"></script><script src="studio.js"></script></body></html>

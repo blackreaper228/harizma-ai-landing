@@ -50,3 +50,7 @@
 @keyframes tag-sway{from{transform:rotate(-2.5deg) translateY(-1px)}to{transform:rotate(2.5deg) translateY(1px)}}
 @media(max-width:640px){.agent-cursor svg{width:12px;height:14px}}
 @media(prefers-reduced-motion:reduce){.agent-cursor span,.agent-cursor.is-moving span{animation:none}}
+.agent-cursor span.is-typing{animation:none;min-width:7ch;text-align:left}
+.agent-cursor span.is-typing::after{content:"";display:inline-block;width:1px;height:1em;margin-left:2px;background:currentColor;vertical-align:-.14em;animation:cursor-type-caret .65s steps(1) infinite}
+@keyframes cursor-type-caret{50%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.agent-cursor span.is-typing::after{animation:none}}
